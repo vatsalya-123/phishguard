@@ -604,3 +604,155 @@ The registered-domain benchmark establishes a character-based domain classificat
 
 The next development stage will focus on email-content features and combining URL and text signals into the PhishGuard detection workflow.
 
+
+## 15. Day 6 — Email Dataset Audit and Controlled Baseline (26 November 2026)
+
+### Dataset sources and preparation
+
+Six individual email corpora were used:
+
+- CEAS_08
+- Enron
+- Ling
+- Nazario
+- Nigerian_Fraud
+- SpamAssasin
+
+The combined `phishing_email.csv` file was excluded because its 82,486 rows duplicate the combined contents of the six individual corpora.
+
+- Subject and body were combined for text classification.
+- Label 0 represents legitimate email.
+- Label 1 represents malicious or unwanted email.
+- Positive categories were provisionally mapped as spam, phishing, and fraud.
+- The Kaggle dataset licence was identified as CC BY-SA 4.0.
+- Raw datasets remain excluded from Git.
+
+### Duplicate and label-conflict audit
+
+| Metric | Result |
+|---|---:|
+| Original nonempty messages | 82,486 |
+| Unique messages after within-corpus deduplication | 81,892 |
+| Unique messages after global deduplication | 81,890 |
+| Within-corpus duplicate occurrences | 594 |
+| Cross-corpus duplicate groups | 2 |
+| Cross-corpus extra occurrences | 2 |
+| Conflicting-label duplicate groups | 0 |
+
+Exact duplicates were identified using lowercase, whitespace-normalized subject and body text. Near-duplicate campaign messages were not evaluated.
+
+### Controlled baseline
+
+The controlled baseline used word-level TF-IDF unigrams and bigrams with Logistic Regression.
+
+Pooled random-split results:
+
+| Metric | Result |
+|---|---:|
+| Accuracy | 0.988094 |
+| Precision | 0.987138 |
+| Recall | 0.990032 |
+| F1-score | 0.988582 |
+| ROC-AUC | 0.999298 |
+| PR-AUC | 0.999363 |
+
+Four mixed-class leave-one-corpus-out (LOCO) evaluations were also performed: CEAS_08, Enron, Ling, and SpamAssasin.
+
+### Interpretation and limitations
+
+- Pooled random-split results may be optimistic because training and testing contain messages from the same corpus sources.
+- Pooled per-category recall must not be presented as independent phishing or fraud detection performance.
+- Nazario and Nigerian_Fraud are positive-only datasets and require separate held-out detection-rate evaluations.
+- Enron's precise provenance in the downloaded Kaggle CSV remains unverified. The canonical Enron-Spam dataset includes legitimate Enron messages and spam from external collections, including SpamAssassin-related sources. This does not establish that the specific Kaggle file has identical provenance.
+- Enron's positive category therefore remains provisional.
+- No raw email content will be included in generated reports.
+
+## 16. Day 7 — Frozen Email and URL Fusion Experiment (26 November 2026)
+
+### Design approval and freeze
+
+The Day 7 experimental design was reviewed and approved by the instructor before examining Day 7 held-out evaluation results.
+
+The implementation may correct methodological problems in the original proposed code, provided it preserves the approved experimental objectives and evaluation guarantees.
+
+The design is frozen before held-out evaluation. Held-out results must not be used to change model parameters, feature selection, thresholds, or preprocessing decisions.
+
+### Model architecture
+
+The experiment compares:
+
+1. Text-only model: word-level TF-IDF and Logistic Regression.
+2. Text-plus-URL fusion model: source-aware out-of-fold text probabilities combined with URL signals using a Logistic Regression meta-model.
+
+The URL signals are:
+
+- Number of URLs extracted from the email body.
+- Number of IP-hosted URLs.
+- Number of shortened URLs.
+- Presence of an @ symbol in an extracted URL.
+- Maximum phishing probability from the Day 5 registered-domain model across extracted links.
+
+The Day 5 model receives the original registered-domain representation, consistent with its training input. It was trained using phishing-feed and Tranco domain data, not email corpora.
+
+No email-header agent is included because inconsistent header fields across corpora could introduce source-identification shortcuts.
+
+### Leakage prevention
+
+- Outer held-out corpora must not influence TF-IDF fitting, text-model fitting, meta-model fitting, feature scaling, or threshold selection.
+- Text probabilities used to train the meta-model are generated through source-aware leave-one-source-out folds within the training data.
+- Cross-fitting and threshold selection must remain entirely on the training side of each evaluation.
+- Exact normalized messages shared between training and held-out data are removed from both sides.
+- Text-only and fusion models are evaluated on exactly the same held-out rows.
+- Processing is sequential to limit memory usage.
+
+### Evaluation plan
+
+Four mixed-class LOCO evaluations will be performed:
+
+- CEAS_08
+- Enron
+- Ling
+- SpamAssasin
+
+Nazario and Nigerian_Fraud will each be held out completely in separate positive-only evaluations.
+
+For mixed-class held-out evaluations, report:
+
+- Accuracy, precision, recall, F1-score.
+- ROC-AUC and PR-AUC.
+- Confusion matrix.
+- False-positive rate.
+- Recall at a fixed 1% false-positive rate.
+- Three-zone decision distribution.
+
+For positive-only held-out evaluations, report both text-only and fusion positive detection rates. False-positive rates and full binary confusion matrices cannot be calculated from positive-only test data.
+
+### Three-zone decision system
+
+- Deliver: probability below the training-derived lower threshold.
+- Review: probability between the two thresholds.
+- Quarantine: probability at or above the training-derived upper threshold.
+
+Both thresholds must be selected exclusively from training-side out-of-fold fusion probabilities and fixed before evaluating the corresponding held-out corpus.
+
+The Day 5 domain thresholds must not be reused as email-fusion thresholds.
+
+### Reproducibility and outputs
+
+- Implementation: `src/fusion_email.py`
+- Evaluation log: `reports/day7_fusion.txt`
+- Final fusion model artifact: stored under `models/` and excluded from Git.
+- Raw email data and model artifacts must remain excluded from Git.
+- Reports must contain aggregate evaluation results, not raw email content.
+
+### Limitations
+
+- Email corpus labels inherit the limitations and possible noise of their original sources.
+- Enron provenance in the specific Kaggle file remains uncertain.
+- Positive-only holdouts cannot measure false-positive behaviour.
+- URL extraction is limited to URLs identifiable in the email body; attachments and unavailable header information are not evaluated.
+- Exact deduplication does not eliminate near-duplicate campaign patterns.
+- Results from these corpora do not automatically establish real-world deployment performance.
+
+The frozen design will be evaluated as specified. Any subsequent methodological changes must be documented, and held-out results used for design iteration must be identified as such.
+

@@ -10,3 +10,5 @@ tldextract
 
 requests
 pytest
+
+streamlit
