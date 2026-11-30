@@ -266,7 +266,7 @@ The following checks were completed during development:
 
 | Verification | Result |
 |---|---|
-| Backend test suite | 29 tests passed |
+| Backend test suite | 23 tests passed |
 | FastAPI application import | Successful |
 | Frontend production build | Successful |
 | User authentication | Manually verified |
@@ -278,7 +278,7 @@ The following checks were completed during development:
 Run backend tests:
 
 ```powershell
-python -m pytest -q
+python -m pytest backend/tests -q
 ```
 
 Build the frontend:
