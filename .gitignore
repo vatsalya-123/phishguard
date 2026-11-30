@@ -7,3 +7,23 @@ data/processed/
 *.joblib
 .env
 results/overlapping_domains.csv
+.env.*
+!.env.example
+# Python environments and caches
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+# Frontend dependencies and build output
+frontend/node_modules/
+frontend/dist/
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+# Local secrets
+.env
+.env.*
+!.env.example
+# Temporary backups
+*.bak

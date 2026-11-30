@@ -1,0 +1,686 @@
+
+======================================================================
+NEW DAY 7 RUN: 2026-11-26T19:24:13.338780+05:30
+======================================================================\nusage: fusion_email.py [-h] [--stage {mixed,positive,final,all}]
+
+PhishGuard Day 7 text and URL fusion pipeline
+
+options:
+  -h, --help            show this help message and exit
+  --stage {mixed,positive,final,all}
+                        Pipeline stage to execute (default: mixed)
+
+======================================================================
+NEW DAY 7 RUN: 2026-11-26T19:54:00.230636+05:30
+======================================================================
+======================================================================
+PHISHGUARD - DAY 7 TEXT + URL FUSION
+Selected stage: mixed
+======================================================================
+CEAS_08: 39,154 -> 38,963 after within-corpus deduplication
+Enron: 29,767 -> 29,423 after within-corpus deduplication
+Ling: 2,859 -> 2,859 after within-corpus deduplication
+Nazario: 1,565 -> 1,554 after within-corpus deduplication
+Nigerian_Fraud: 3,332 -> 3,291 after within-corpus deduplication
+SpamAssasin: 5,809 -> 5,802 after within-corpus deduplication
+
+Total after within-corpus deduplication: 81,892
+
+Rows by source:
+                count    sum
+source                      
+CEAS_08         38963  21674
+Enron           29423  13949
+Ling             2859    458
+Nazario          1554   1554
+Nigerian_Fraud   3291   3291
+SpamAssasin      5802   1712
+
+Loaded Day 5 registered-domain model successfully.
+
+
+######################################################################
+STARTING LOCO EXPERIMENT: CEAS_08
+######################################################################
+    Cross-corpus overlap groups removed: 0
+    Overlap records removed: train=0, test=0
+    Additional training duplicates removed: 2
+    Training rows: 42,927
+    Held-out rows: 38,963
+
+    Generating nested training-side fusion predictions...
+
+  Nested fusion OOF: holding out Enron
+    Text OOF: holding out Ling (2,859 emails)
+    Text OOF: holding out Nazario (1,554 emails)
+    Text OOF: holding out Nigerian_Fraud (3,291 emails)
+    Text OOF: holding out SpamAssasin (5,800 emails)
+
+  Nested fusion OOF: holding out Ling
+    Text OOF: holding out Enron (29,423 emails)
+    Text OOF: holding out Nazario (1,554 emails)
+    Text OOF: holding out Nigerian_Fraud (3,291 emails)
+    Text OOF: holding out SpamAssasin (5,800 emails)
+
+  Nested fusion OOF: holding out Nazario
+    Text OOF: holding out Enron (29,423 emails)
+    Text OOF: holding out Ling (2,859 emails)
+    Text OOF: holding out Nigerian_Fraud (3,291 emails)
+    Text OOF: holding out SpamAssasin (5,800 emails)
+
+  Nested fusion OOF: holding out Nigerian_Fraud
+    Text OOF: holding out Enron (29,423 emails)
+    Text OOF: holding out Ling (2,859 emails)
+    Text OOF: holding out Nazario (1,554 emails)
+    Text OOF: holding out SpamAssasin (5,800 emails)
+
+  Nested fusion OOF: holding out SpamAssasin
+    Text OOF: holding out Enron (29,423 emails)
+    Text OOF: holding out Ling (2,859 emails)
+    Text OOF: holding out Nazario (1,554 emails)
+    Text OOF: holding out Nigerian_Fraud (3,291 emails)
+
+    Fitting final training-side models...
+    Text OOF: holding out Enron (29,423 emails)
+    Text OOF: holding out Ling (2,859 emails)
+    Text OOF: holding out Nazario (1,554 emails)
+    Text OOF: holding out Nigerian_Fraud (3,291 emails)
+    Text OOF: holding out SpamAssasin (5,800 emails)
+
+=================================================================
+HELD-OUT MIXED CORPUS: CEAS_08
+Test emails: 38,963
+=================================================================
+
+  TEXT ONLY
+    Accuracy:  0.9199
+    Precision: 0.9141
+    Recall:    0.9448
+    F1:        0.9292
+    ROC-AUC:   0.9652
+    PR-AUC:    0.9597
+    FPR:       0.1113
+    Recall at 1% FPR: 0.2972
+    Confusion matrix [[TN, FP], [FN, TP]]: [[15364, 1925], [1196, 20478]]
+
+  TEXT + URL FUSION
+    Accuracy:  0.9234
+    Precision: 0.9486
+    Recall:    0.9116
+    F1:        0.9297
+    ROC-AUC:   0.9649
+    PR-AUC:    0.9391
+    FPR:       0.0619
+    Recall at 1% FPR: 0.1128
+    Confusion matrix [[TN, FP], [FN, TP]]: [[16219, 1070], [1916, 19758]]
+
+  TRAINING-DERIVED THREE-ZONE POLICY
+    Lower threshold: 0.000000
+    Upper threshold: 1.000001
+    Fallback to all-review: True
+    Threshold status: At least one threshold target was not achievable
+    Deliver: 0 (0.0%)
+    Review: 38,963 (100.0%)
+    Quarantine: 0 (0.0%)
+    Review actual positives: 21,674/38,963
+
+
+######################################################################
+STARTING LOCO EXPERIMENT: Enron
+######################################################################
+    Cross-corpus overlap groups removed: 2
+    Overlap records removed: train=2, test=2
+    Additional training duplicates removed: 0
+    Training rows: 52,467
+    Held-out rows: 29,421
+
+    Generating nested training-side fusion predictions...
+
+  Nested fusion OOF: holding out CEAS_08
+    Text OOF: holding out Ling (2,859 emails)
+    Text OOF: holding out Nazario (1,554 emails)
+    Text OOF: holding out Nigerian_Fraud (3,291 emails)
+    Text OOF: holding out SpamAssasin (5,800 emails)
+
+  Nested fusion OOF: holding out Ling
+    Text OOF: holding out CEAS_08 (38,963 emails)
+    Text OOF: holding out Nazario (1,554 emails)
+    Text OOF: holding out Nigerian_Fraud (3,291 emails)
+    Text OOF: holding out SpamAssasin (5,800 emails)
+
+  Nested fusion OOF: holding out Nazario
+    Text OOF: holding out CEAS_08 (38,963 emails)
+    Text OOF: holding out Ling (2,859 emails)
+    Text OOF: holding out Nigerian_Fraud (3,291 emails)
+    Text OOF: holding out SpamAssasin (5,800 emails)
+
+  Nested fusion OOF: holding out Nigerian_Fraud
+    Text OOF: holding out CEAS_08 (38,963 emails)
+    Text OOF: holding out Ling (2,859 emails)
+    Text OOF: holding out Nazario (1,554 emails)
+    Text OOF: holding out SpamAssasin (5,800 emails)
+
+  Nested fusion OOF: holding out SpamAssasin
+    Text OOF: holding out CEAS_08 (38,963 emails)
+    Text OOF: holding out Ling (2,859 emails)
+    Text OOF: holding out Nazario (1,554 emails)
+    Text OOF: holding out Nigerian_Fraud (3,291 emails)
+
+    Fitting final training-side models...
+    Text OOF: holding out CEAS_08 (38,963 emails)
+    Text OOF: holding out Ling (2,859 emails)
+    Text OOF: holding out Nazario (1,554 emails)
+    Text OOF: holding out Nigerian_Fraud (3,291 emails)
+    Text OOF: holding out SpamAssasin (5,800 emails)
+
+=================================================================
+HELD-OUT MIXED CORPUS: Enron
+Test emails: 29,421
+=================================================================
+
+  TEXT ONLY
+    Accuracy:  0.8378
+    Precision: 0.8088
+    Recall:    0.8615
+    F1:        0.8343
+    ROC-AUC:   0.9270
+    PR-AUC:    0.9268
+    FPR:       0.1835
+    Recall at 1% FPR: 0.4701
+    Confusion matrix [[TN, FP], [FN, TP]]: [[12634, 2840], [1932, 12015]]
+
+  TEXT + URL FUSION
+    Accuracy:  0.8121
+    Precision: 0.7390
+    Recall:    0.9332
+    F1:        0.8248
+    ROC-AUC:   0.9270
+    PR-AUC:    0.9268
+    FPR:       0.2971
+    Recall at 1% FPR: 0.4701
+    Confusion matrix [[TN, FP], [FN, TP]]: [[10877, 4597], [932, 13015]]
+
+  TRAINING-DERIVED THREE-ZONE POLICY
+    Lower threshold: 0.008250
+    Upper threshold: 0.998962
+    Fallback to all-review: False
+    Threshold status: Both threshold targets were achieved
+    Deliver: 0 (0.0%)
+    Review: 29,421 (100.0%)
+    Quarantine: 0 (0.0%)
+    Review actual positives: 13,947/29,421
+
+
+######################################################################
+STARTING LOCO EXPERIMENT: Ling
+######################################################################
+    Cross-corpus overlap groups removed: 0
+    Overlap records removed: train=0, test=0
+    Additional training duplicates removed: 2
+    Training rows: 79,031
+    Held-out rows: 2,859
+
+    Generating nested training-side fusion predictions...
+
+  Nested fusion OOF: holding out CEAS_08
+    Text OOF: holding out Enron (29,423 emails)
+    Text OOF: holding out Nazario (1,554 emails)
+    Text OOF: holding out Nigerian_Fraud (3,291 emails)
+    Text OOF: holding out SpamAssasin (5,800 emails)
+
+  Nested fusion OOF: holding out Enron
+    Text OOF: holding out CEAS_08 (38,963 emails)
+    Text OOF: holding out Nazario (1,554 emails)
+    Text OOF: holding out Nigerian_Fraud (3,291 emails)
+    Text OOF: holding out SpamAssasin (5,800 emails)
+
+  Nested fusion OOF: holding out Nazario
+    Text OOF: holding out CEAS_08 (38,963 emails)
+    Text OOF: holding out Enron (29,423 emails)
+    Text OOF: holding out Nigerian_Fraud (3,291 emails)
+    Text OOF: holding out SpamAssasin (5,800 emails)
+
+  Nested fusion OOF: holding out Nigerian_Fraud
+    Text OOF: holding out CEAS_08 (38,963 emails)
+    Text OOF: holding out Enron (29,423 emails)
+    Text OOF: holding out Nazario (1,554 emails)
+    Text OOF: holding out SpamAssasin (5,800 emails)
+
+  Nested fusion OOF: holding out SpamAssasin
+    Text OOF: holding out CEAS_08 (38,963 emails)
+    Text OOF: holding out Enron (29,423 emails)
+    Text OOF: holding out Nazario (1,554 emails)
+    Text OOF: holding out Nigerian_Fraud (3,291 emails)
+
+    Fitting final training-side models...
+    Text OOF: holding out CEAS_08 (38,963 emails)
+    Text OOF: holding out Enron (29,423 emails)
+    Text OOF: holding out Nazario (1,554 emails)
+    Text OOF: holding out Nigerian_Fraud (3,291 emails)
+    Text OOF: holding out SpamAssasin (5,800 emails)
+
+=================================================================
+HELD-OUT MIXED CORPUS: Ling
+Test emails: 2,859
+=================================================================
+
+  TEXT ONLY
+    Accuracy:  0.9626
+    Precision: 0.8664
+    Recall:    0.9061
+    F1:        0.8858
+    ROC-AUC:   0.9874
+    PR-AUC:    0.9412
+    FPR:       0.0267
+    Recall at 1% FPR: 0.7293
+    Confusion matrix [[TN, FP], [FN, TP]]: [[2337, 64], [43, 415]]
+
+  TEXT + URL FUSION
+    Accuracy:  0.9615
+    Precision: 0.8901
+    Recall:    0.8668
+    F1:        0.8783
+    ROC-AUC:   0.9874
+    PR-AUC:    0.9412
+    FPR:       0.0204
+    Recall at 1% FPR: 0.7293
+    Confusion matrix [[TN, FP], [FN, TP]]: [[2352, 49], [61, 397]]
+
+  TRAINING-DERIVED THREE-ZONE POLICY
+    Lower threshold: 0.157843
+    Upper threshold: 0.974991
+    Fallback to all-review: False
+    Threshold status: Both threshold targets were achieved
+    Deliver: 2,285 (79.9%)
+    Review: 529 (18.5%)
+    Quarantine: 45 (1.6%)
+    Deliver actual positives: 25/2,285
+    Review actual positives: 388/529
+    Quarantine actual positives: 45/45
+
+
+######################################################################
+STARTING LOCO EXPERIMENT: SpamAssasin
+######################################################################
+    Cross-corpus overlap groups removed: 2
+    Overlap records removed: train=2, test=2
+    Additional training duplicates removed: 0
+    Training rows: 76,088
+    Held-out rows: 5,800
+
+    Generating nested training-side fusion predictions...
+
+  Nested fusion OOF: holding out CEAS_08
+    Text OOF: holding out Enron (29,421 emails)
+    Text OOF: holding out Ling (2,859 emails)
+    Text OOF: holding out Nazario (1,554 emails)
+    Text OOF: holding out Nigerian_Fraud (3,291 emails)
+
+  Nested fusion OOF: holding out Enron
+    Text OOF: holding out CEAS_08 (38,963 emails)
+    Text OOF: holding out Ling (2,859 emails)
+    Text OOF: holding out Nazario (1,554 emails)
+    Text OOF: holding out Nigerian_Fraud (3,291 emails)
+
+  Nested fusion OOF: holding out Ling
+    Text OOF: holding out CEAS_08 (38,963 emails)
+    Text OOF: holding out Enron (29,421 emails)
+    Text OOF: holding out Nazario (1,554 emails)
+    Text OOF: holding out Nigerian_Fraud (3,291 emails)
+
+  Nested fusion OOF: holding out Nazario
+    Text OOF: holding out CEAS_08 (38,963 emails)
+    Text OOF: holding out Enron (29,421 emails)
+    Text OOF: holding out Ling (2,859 emails)
+    Text OOF: holding out Nigerian_Fraud (3,291 emails)
+
+  Nested fusion OOF: holding out Nigerian_Fraud
+    Text OOF: holding out CEAS_08 (38,963 emails)
+    Text OOF: holding out Enron (29,421 emails)
+    Text OOF: holding out Ling (2,859 emails)
+    Text OOF: holding out Nazario (1,554 emails)
+
+    Fitting final training-side models...
+    Text OOF: holding out CEAS_08 (38,963 emails)
+    Text OOF: holding out Enron (29,421 emails)
+    Text OOF: holding out Ling (2,859 emails)
+    Text OOF: holding out Nazario (1,554 emails)
+    Text OOF: holding out Nigerian_Fraud (3,291 emails)
+
+=================================================================
+HELD-OUT MIXED CORPUS: SpamAssasin
+Test emails: 5,800
+=================================================================
+
+  TEXT ONLY
+    Accuracy:  0.9221
+    Precision: 0.8095
+    Recall:    0.9620
+    F1:        0.8792
+    ROC-AUC:   0.9882
+    PR-AUC:    0.9767
+    FPR:       0.0946
+    Recall at 1% FPR: 0.8497
+    Confusion matrix [[TN, FP], [FN, TP]]: [[3703, 387], [65, 1645]]
+
+  TEXT + URL FUSION
+    Accuracy:  0.9545
+    Precision: 0.9403
+    Recall:    0.9029
+    F1:        0.9212
+    ROC-AUC:   0.9837
+    PR-AUC:    0.9712
+    FPR:       0.0240
+    Recall at 1% FPR: 0.8211
+    Confusion matrix [[TN, FP], [FN, TP]]: [[3992, 98], [166, 1544]]
+
+  TRAINING-DERIVED THREE-ZONE POLICY
+    Lower threshold: 0.000000
+    Upper threshold: 1.000001
+    Fallback to all-review: True
+    Threshold status: At least one threshold target was not achievable
+    Deliver: 0 (0.0%)
+    Review: 5,800 (100.0%)
+    Quarantine: 0 (0.0%)
+    Review actual positives: 1,710/5,800
+
+
+======================================================================
+MIXED-CORPUS LOCO SUMMARY
+======================================================================
+     source  test_rows  text_roc_auc  fusion_roc_auc  text_recall_at_1pct_fpr  fusion_recall_at_1pct_fpr  threshold_fallback
+    CEAS_08      38963      0.965188        0.964926                 0.297176                   0.112762                True
+      Enron      29421      0.926984        0.926984                 0.470065                   0.470065               False
+       Ling       2859      0.987374        0.987374                 0.729258                   0.729258               False
+SpamAssasin       5800      0.988239        0.983682                 0.849708                   0.821053                True
+Mixed-corpus results: 4 holdouts
+
+Selected Day 7 stage completed.
+Remember:
+- Pooled results are not independent phishing/fraud evidence.
+- Positive-only holdouts cannot measure false-positive rates.
+- URL features are extracted from email bodies only.
+- Three-zone thresholds are derived from training-side OOF predictions.
+
+======================================================================
+NEW DAY 7 RUN: 2026-11-26T23:06:32.306264+05:30
+======================================================================
+======================================================================
+PHISHGUARD - DAY 7 TEXT + URL FUSION
+Selected stage: positive
+======================================================================
+CEAS_08: 39,154 -> 38,963 after within-corpus deduplication
+Enron: 29,767 -> 29,423 after within-corpus deduplication
+Ling: 2,859 -> 2,859 after within-corpus deduplication
+Nazario: 1,565 -> 1,554 after within-corpus deduplication
+Nigerian_Fraud: 3,332 -> 3,291 after within-corpus deduplication
+SpamAssasin: 5,809 -> 5,802 after within-corpus deduplication
+
+Total after within-corpus deduplication: 81,892
+
+Rows by source:
+                count    sum
+source                      
+CEAS_08         38963  21674
+Enron           29423  13949
+Ling             2859    458
+Nazario          1554   1554
+Nigerian_Fraud   3291   3291
+SpamAssasin      5802   1712
+
+Loaded Day 5 registered-domain model successfully.
+
+
+######################################################################
+STARTING POSITIVE-ONLY HOLDOUT: Nazario
+######################################################################
+    Cross-corpus overlap groups removed: 0
+    Overlap records removed: train=0, test=0
+    Additional training duplicates removed: 2
+    Training rows: 80,336
+    Held-out positive rows: 1,554
+
+    Generating nested training-side fusion predictions...
+
+  Nested fusion OOF: holding out CEAS_08
+    Text OOF: holding out Enron (29,423 emails)
+    Text OOF: holding out Ling (2,859 emails)
+    Text OOF: holding out Nigerian_Fraud (3,291 emails)
+    Text OOF: holding out SpamAssasin (5,800 emails)
+
+  Nested fusion OOF: holding out Enron
+    Text OOF: holding out CEAS_08 (38,963 emails)
+    Text OOF: holding out Ling (2,859 emails)
+    Text OOF: holding out Nigerian_Fraud (3,291 emails)
+    Text OOF: holding out SpamAssasin (5,800 emails)
+
+  Nested fusion OOF: holding out Ling
+    Text OOF: holding out CEAS_08 (38,963 emails)
+    Text OOF: holding out Enron (29,423 emails)
+    Text OOF: holding out Nigerian_Fraud (3,291 emails)
+    Text OOF: holding out SpamAssasin (5,800 emails)
+
+  Nested fusion OOF: holding out Nigerian_Fraud
+    Text OOF: holding out CEAS_08 (38,963 emails)
+    Text OOF: holding out Enron (29,423 emails)
+    Text OOF: holding out Ling (2,859 emails)
+    Text OOF: holding out SpamAssasin (5,800 emails)
+
+  Nested fusion OOF: holding out SpamAssasin
+    Text OOF: holding out CEAS_08 (38,963 emails)
+    Text OOF: holding out Enron (29,423 emails)
+    Text OOF: holding out Ling (2,859 emails)
+    Text OOF: holding out Nigerian_Fraud (3,291 emails)
+
+    Fitting final training-side models...
+    Text OOF: holding out CEAS_08 (38,963 emails)
+    Text OOF: holding out Enron (29,423 emails)
+    Text OOF: holding out Ling (2,859 emails)
+    Text OOF: holding out Nigerian_Fraud (3,291 emails)
+    Text OOF: holding out SpamAssasin (5,800 emails)
+
+=================================================================
+HELD-OUT POSITIVE-ONLY CORPUS: Nazario
+Positive emails: 1,554
+=================================================================
+  Text-only detection rate: 1,011/1,554 (0.6506)
+  Fusion detection rate: 911/1,554 (0.5862)
+
+  Training-derived fusion zones:
+    Deliver: 459 (29.5%)
+    Review: 1,093 (70.3%)
+    Quarantine: 2 (0.1%)
+  FPR and full binary confusion matrix: not measurable on positive-only data.
+
+
+######################################################################
+STARTING POSITIVE-ONLY HOLDOUT: Nigerian_Fraud
+######################################################################
+    Cross-corpus overlap groups removed: 0
+    Overlap records removed: train=0, test=0
+    Additional training duplicates removed: 2
+    Training rows: 78,599
+    Held-out positive rows: 3,291
+
+    Generating nested training-side fusion predictions...
+
+  Nested fusion OOF: holding out CEAS_08
+    Text OOF: holding out Enron (29,423 emails)
+    Text OOF: holding out Ling (2,859 emails)
+    Text OOF: holding out Nazario (1,554 emails)
+    Text OOF: holding out SpamAssasin (5,800 emails)
+
+  Nested fusion OOF: holding out Enron
+    Text OOF: holding out CEAS_08 (38,963 emails)
+    Text OOF: holding out Ling (2,859 emails)
+    Text OOF: holding out Nazario (1,554 emails)
+    Text OOF: holding out SpamAssasin (5,800 emails)
+
+  Nested fusion OOF: holding out Ling
+    Text OOF: holding out CEAS_08 (38,963 emails)
+    Text OOF: holding out Enron (29,423 emails)
+    Text OOF: holding out Nazario (1,554 emails)
+    Text OOF: holding out SpamAssasin (5,800 emails)
+
+  Nested fusion OOF: holding out Nazario
+    Text OOF: holding out CEAS_08 (38,963 emails)
+    Text OOF: holding out Enron (29,423 emails)
+    Text OOF: holding out Ling (2,859 emails)
+    Text OOF: holding out SpamAssasin (5,800 emails)
+
+  Nested fusion OOF: holding out SpamAssasin
+    Text OOF: holding out CEAS_08 (38,963 emails)
+    Text OOF: holding out Enron (29,423 emails)
+    Text OOF: holding out Ling (2,859 emails)
+    Text OOF: holding out Nazario (1,554 emails)
+
+    Fitting final training-side models...
+    Text OOF: holding out CEAS_08 (38,963 emails)
+    Text OOF: holding out Enron (29,423 emails)
+    Text OOF: holding out Ling (2,859 emails)
+    Text OOF: holding out Nazario (1,554 emails)
+    Text OOF: holding out SpamAssasin (5,800 emails)
+
+=================================================================
+HELD-OUT POSITIVE-ONLY CORPUS: Nigerian_Fraud
+Positive emails: 3,291
+=================================================================
+  Text-only detection rate: 3,272/3,291 (0.9942)
+  Fusion detection rate: 3,257/3,291 (0.9897)
+
+  Training-derived fusion zones:
+    Deliver: 16 (0.5%)
+    Review: 3,273 (99.5%)
+    Quarantine: 2 (0.1%)
+  FPR and full binary confusion matrix: not measurable on positive-only data.
+
+
+======================================================================
+POSITIVE-ONLY HOLDOUT SUMMARY
+======================================================================
+        source  positive_test_rows  text_detection_rate  fusion_detection_rate  threshold_fallback
+       Nazario                1554             0.650579               0.586229               False
+Nigerian_Fraud                3291             0.994227               0.989669               False
+Positive-only results: 2 holdouts
+
+Selected Day 7 stage completed.
+Remember:
+- Pooled results are not independent phishing/fraud evidence.
+- Positive-only holdouts cannot measure false-positive rates.
+- URL features are extracted from email bodies only.
+- Three-zone thresholds are derived from training-side OOF predictions.
+
+======================================================================
+NEW DAY 7 RUN: 2026-11-27T00:42:19.675663+05:30
+======================================================================
+======================================================================
+PHISHGUARD - DAY 7 TEXT + URL FUSION
+Selected stage: final
+======================================================================
+CEAS_08: 39,154 -> 38,963 after within-corpus deduplication
+Enron: 29,767 -> 29,423 after within-corpus deduplication
+Ling: 2,859 -> 2,859 after within-corpus deduplication
+Nazario: 1,565 -> 1,554 after within-corpus deduplication
+Nigerian_Fraud: 3,332 -> 3,291 after within-corpus deduplication
+SpamAssasin: 5,809 -> 5,802 after within-corpus deduplication
+
+Total after within-corpus deduplication: 81,892
+
+Rows by source:
+                count    sum
+source                      
+CEAS_08         38963  21674
+Enron           29423  13949
+Ling             2859    458
+Nazario          1554   1554
+Nigerian_Fraud   3291   3291
+SpamAssasin      5802   1712
+
+Loaded Day 5 registered-domain model successfully.
+
+
+######################################################################
+FINAL MODEL TRAINING
+######################################################################
+Final unique training emails: 81,890
+
+Final source counts:
+source
+CEAS_08           38963
+Enron             29423
+SpamAssasin        5800
+Nigerian_Fraud     3291
+Ling               2859
+Nazario            1554
+
+Generating nested OOF fusion probabilities for thresholds...
+
+  Nested fusion OOF: holding out CEAS_08
+    Text OOF: holding out Enron (29,423 emails)
+    Text OOF: holding out Ling (2,859 emails)
+    Text OOF: holding out Nazario (1,554 emails)
+    Text OOF: holding out Nigerian_Fraud (3,291 emails)
+    Text OOF: holding out SpamAssasin (5,800 emails)
+
+  Nested fusion OOF: holding out Enron
+    Text OOF: holding out CEAS_08 (38,963 emails)
+    Text OOF: holding out Ling (2,859 emails)
+    Text OOF: holding out Nazario (1,554 emails)
+    Text OOF: holding out Nigerian_Fraud (3,291 emails)
+    Text OOF: holding out SpamAssasin (5,800 emails)
+
+  Nested fusion OOF: holding out Ling
+    Text OOF: holding out CEAS_08 (38,963 emails)
+    Text OOF: holding out Enron (29,423 emails)
+    Text OOF: holding out Nazario (1,554 emails)
+    Text OOF: holding out Nigerian_Fraud (3,291 emails)
+    Text OOF: holding out SpamAssasin (5,800 emails)
+
+  Nested fusion OOF: holding out Nazario
+    Text OOF: holding out CEAS_08 (38,963 emails)
+    Text OOF: holding out Enron (29,423 emails)
+    Text OOF: holding out Ling (2,859 emails)
+    Text OOF: holding out Nigerian_Fraud (3,291 emails)
+    Text OOF: holding out SpamAssasin (5,800 emails)
+
+  Nested fusion OOF: holding out Nigerian_Fraud
+    Text OOF: holding out CEAS_08 (38,963 emails)
+    Text OOF: holding out Enron (29,423 emails)
+    Text OOF: holding out Ling (2,859 emails)
+    Text OOF: holding out Nazario (1,554 emails)
+    Text OOF: holding out SpamAssasin (5,800 emails)
+
+  Nested fusion OOF: holding out SpamAssasin
+    Text OOF: holding out CEAS_08 (38,963 emails)
+    Text OOF: holding out Enron (29,423 emails)
+    Text OOF: holding out Ling (2,859 emails)
+    Text OOF: holding out Nazario (1,554 emails)
+    Text OOF: holding out Nigerian_Fraud (3,291 emails)
+
+Generating source-aware OOF text probabilities...
+    Text OOF: holding out CEAS_08 (38,963 emails)
+    Text OOF: holding out Enron (29,423 emails)
+    Text OOF: holding out Ling (2,859 emails)
+    Text OOF: holding out Nazario (1,554 emails)
+    Text OOF: holding out Nigerian_Fraud (3,291 emails)
+    Text OOF: holding out SpamAssasin (5,800 emails)
+
+Training final fusion meta-model...
+
+Training final text model on all eligible data...
+
+======================================================================
+FINAL MODEL SAVED
+======================================================================
+Model path: models\email_fusion_model.joblib
+Training rows: 81,890
+Thresholds: {'t_low': 0.16250765323638916, 't_high': 0.9867393374443054, 'precision_target_met': True, 'recall_target_met': True, 'fallback': False, 'reason': 'Both threshold targets were achieved'}
+Final model: models\email_fusion_model.joblib
+Thresholds: {'t_low': 0.16250765323638916, 't_high': 0.9867393374443054, 'precision_target_met': True, 'recall_target_met': True, 'fallback': False, 'reason': 'Both threshold targets were achieved'}
+
+Selected Day 7 stage completed.
+Remember:
+- Pooled results are not independent phishing/fraud evidence.
+- Positive-only holdouts cannot measure false-positive rates.
+- URL features are extracted from email bodies only.
+- Three-zone thresholds are derived from training-side OOF predictions.

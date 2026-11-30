@@ -1,0 +1,15 @@
+﻿fastapi
+uvicorn[standard]
+pydantic
+sqlalchemy
+alembic
+python-multipart
+slowapi
+psycopg[binary]
+httpx
+pwdlib[argon2]
+PyJWT
+email-validator
+python-dotenv
+
+redis

@@ -1,0 +1,8 @@
+evaluation,kind,positive_count,true_positives,recall
+controlled_pooled_random_split,fraud,686,685,0.9985422740524781
+controlled_pooled_random_split,phishing,316,311,0.9841772151898734
+controlled_pooled_random_split,spam,7525,7446,0.989501661129568
+controlled_LOCO_CEAS_08,spam,21674,20477,0.9447725385254222
+controlled_LOCO_Enron,spam,13947,12015,0.8614755861475586
+controlled_LOCO_Ling,spam,458,415,0.9061135371179039
+controlled_LOCO_SpamAssasin,spam,1710,1645,0.9619883040935673
