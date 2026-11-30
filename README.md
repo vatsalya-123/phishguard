@@ -99,7 +99,6 @@ PhishGuard/
 +-- results/
 +-- tests/
 +-- notebooks/
-+-- app/
 +-- requirements.txt
 +-- alembic.ini
 +-- README.md
