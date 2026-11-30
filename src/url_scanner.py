@@ -1,4 +1,4 @@
-from urllib.parse import urlsplit
+﻿from urllib.parse import urlsplit
 import ipaddress
 import re
 
@@ -46,9 +46,16 @@ def inspect_url(raw_url, bundle, thresholds):
 
     try:
         parsed = urlsplit(normalized)
+
+        if parsed.scheme.lower() not in {"http", "https"}:
+            raise ValueError("Only HTTP and HTTPS URLs are supported.")
+
         host = (parsed.hostname or "").lower()
         _ = parsed.port
+
     except ValueError as exc:
+        if str(exc) == "Only HTTP and HTTPS URLs are supported.":
+            raise
         raise ValueError("The URL format is invalid.") from exc
 
     if not host:
